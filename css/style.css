@@ -34,14 +34,6 @@ body{
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
-body{
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size:48px 48px;
-  background-attachment:fixed;
-  background-position:center -1px;
-}
 a{color:inherit;text-decoration:none;}
 .container{max-width:var(--max-w);margin:0 auto;padding:0 24px;}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0 0 12px;letter-spacing:-0.01em;}
