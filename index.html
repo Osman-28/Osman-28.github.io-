@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dashboards — Osman</title>
+<meta name="description" content="Power BI and Fabric dashboards — click a card to open the live report." />
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">O</span>
+      <span class="brand-text">Osman <span>Analytics Engineer · BI Architect</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="index.html" class="active">Dashboards</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-solid" href="mailto:you@example.com">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero container" style="padding:56px 0 24px;">
+    <div class="eyebrow">Portfolio</div>
+    <h1 style="font-size:clamp(28px,4vw,42px);">Dashboards</h1>
+    <p class="lead">Click any card to open the live, interactive report. Built with public or synthetic datasets — Power BI, DAX and Power Query.</p>
+  </section>
+
+  <section class="container" style="padding-top:0;">
+    <div class="filters reveal">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="supply-chain">Supply Chain</button>
+      <button class="filter" data-filter="finance">Finance</button>
+      <button class="filter" data-filter="retail">Retail</button>
+    </div>
+
+    <div class="grid reveal">
+
+      <!-- TEMPLATE CARD — duplicate this block per dashboard.
+           1. Publish your report to web in Power BI (File > Export > Publish to web).
+           2. Paste the resulting https://app.powerbi.com/view?r=... link into data-embed below.
+           3. Set data-tags to match one of the filter buttons above.
+           4. Swap the placeholder thumb for a real screenshot (assets/images/your-preview.jpg). -->
+      <div class="card" data-tags="retail" data-embed="PASTE_YOUR_PUBLISH_TO_WEB_LINK_HERE">
+        <div class="card-thumb">
+          <span class="tag">Retail · from your repo</span>
+          <span class="placeholder">Republish Ecommerce-Dashboard, then screenshot</span>
+          <div class="open">↗</div>
+        </div>
+        <div class="card-body">
+          <h3>Ecommerce Sales Dashboard</h3>
+          <p>Online sales tracking and analysis — rebuilt from your existing Ecommerce-Dashboard repo, republished to web.</p>
+          <div class="pills"><span class="pill">Power BI</span><span class="pill">DAX</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-tags="supply-chain" data-embed="PASTE_YOUR_PUBLISH_TO_WEB_LINK_HERE">
+        <div class="card-thumb">
+          <span class="tag">Supply Chain</span>
+          <span class="placeholder">Screenshot goes here</span>
+          <div class="open">↗</div>
+        </div>
+        <div class="card-body">
+          <h3>Global Supplier Performance</h3>
+          <p>Vendor scorecards, on-time delivery and spend concentration across a synthetic procurement dataset.</p>
+          <div class="pills"><span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Power Query</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-tags="retail" data-embed="PASTE_YOUR_PUBLISH_TO_WEB_LINK_HERE">
+        <div class="card-thumb">
+          <span class="tag">Retail</span>
+          <span class="placeholder">Screenshot goes here</span>
+          <div class="open">↗</div>
+        </div>
+        <div class="card-body">
+          <h3>Retail Sales Performance</h3>
+          <p>Category, region and margin breakdown with YoY trend and top-SKU analysis.</p>
+          <div class="pills"><span class="pill">Power BI</span><span class="pill">DAX</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-tags="finance" data-embed="PASTE_YOUR_PUBLISH_TO_WEB_LINK_HERE">
+        <div class="card-thumb">
+          <span class="tag">Finance</span>
+          <span class="placeholder">Screenshot goes here</span>
+          <div class="open">↗</div>
+        </div>
+        <div class="card-body">
+          <h3>Budget vs Actuals Tracker</h3>
+          <p>Variance analysis, cost-centre drill-down and forecast accuracy across a fiscal year.</p>
+          <div class="pills"><span class="pill">Power BI</span><span class="pill">Fabric</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>© 2026 Osman · Built in Riyadh.</div>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Osman-28" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Report viewer -->
+<div class="report-view" id="reportView" role="dialog" aria-modal="true" aria-label="Report viewer">
+  <div class="report-view-wrap">
+    <button class="report-view-close" id="reportClose" aria-label="Close report">&#x2715;</button>
+    <iframe id="reportFrame" src="" title="Power BI Report"></iframe>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  (function () {
+    const view = document.getElementById('reportView');
+    const frame = document.getElementById('reportFrame');
+    const closeBtn = document.getElementById('reportClose');
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card[data-embed]');
+
+    function openView(url) {
+      if (!url || url.indexOf('PASTE_YOUR') === 0) {
+        alert('Add your Power BI "Publish to web" link to data-embed on this card first.');
+        return;
+      }
+      frame.src = url;
+      view.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeView() {
+      view.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { frame.src = ''; }, 250);
+    }
+    cards.forEach(card => card.addEventListener('click', () => openView(card.dataset.embed)));
+    closeBtn.addEventListener('click', closeView);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
+
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          const show = f === 'all' || card.dataset.tags.split(' ').includes(f);
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
